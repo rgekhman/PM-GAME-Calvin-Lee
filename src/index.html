@@ -37,39 +37,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .iconbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:7px 10px;font-size:.85rem}
 
 /* board */
-.board{position:relative;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(12,1fr);gap:2px;background:#0a2a1d;padding:3px;border-radius:10px;border:3px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.cell{position:relative;background:var(--paper);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0;border:0;color:var(--ink);min-width:0}
-.cell .num{position:absolute;top:1px;left:2px;font-size:clamp(6px,1.6vw,9px);font-weight:700;color:var(--muted)}
-.cell .ic{font-size:clamp(11px,3.4vw,19px);line-height:1}
-.cell.cat{box-shadow:inset 0 3px 0 var(--c)}
-.cell.cat::after{content:"";position:absolute;right:2px;top:2px;width:clamp(4px,1.2vw,7px);height:clamp(4px,1.2vw,7px);border-radius:50%;background:var(--c)}
-.cell.act{background:#eef4fb}
-.cell.corner{color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(6px,1.7vw,10px);text-align:center;line-height:1.05;padding:2px}
-.corner.start{background:#0e3b2a}
-.corner.west{background:var(--navy)}
-.corner.know{background:#0e3b2a}
-.corner.keep{background:var(--risk)}
-.cell.lit{outline:2px solid var(--gold);outline-offset:-2px;z-index:2}
+.board{position:relative;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(12,1fr);gap:2px;background-color:#0a2a1d;background-image:url('board.jpg');background-repeat:no-repeat;background-position:center top;background-size:100% 100%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cell{position:relative;background:transparent;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;border:0;min-width:0}
+.cell .num,.cell .ic,.cell.corner span{display:none}
+.cell.lit{outline:3px solid var(--gold);outline-offset:-3px;z-index:2;box-shadow:inset 0 0 0 3px var(--gold),0 0 10px rgba(242,182,49,.8)}
 .pawns{position:absolute;bottom:1px;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:1px;pointer-events:none}
 .pawn{width:clamp(6px,1.9vw,11px);height:clamp(6px,1.9vw,11px);border-radius:50%;background:var(--pc);border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.5)}
 .pawn.me{animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-2px)}}
 
 /* center */
-.center{grid-row:2/12;grid-column:2/12;position:relative;border-radius:6px;overflow:hidden;
-  background:linear-gradient(180deg,#cfe6f7 0%,#e8f1e4 55%,#cfe2c6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4%}
-.center .ttl{font-family:var(--display);font-weight:800;color:var(--navy);font-size:clamp(13px,4.4vw,26px);letter-spacing:-.01em;text-align:center;line-height:1}
-.center .sub{font-size:clamp(7px,2.1vw,12px);color:var(--navy);opacity:.85;margin:3px 0 6px;text-align:center}
-.ring{position:relative;width:74%;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--s2) 0 90deg,var(--s3) 90deg 180deg,var(--s4) 180deg 270deg,var(--s1) 270deg 360deg);border:clamp(3px,1vw,6px) solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.q{position:absolute;width:50%;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(7px,2.2vw,13px);line-height:1.05;padding:6%}
-.q b{font-size:1.5em;opacity:.55}
-.q1{left:0;top:0;padding-right:16%;padding-bottom:16%} .q2{right:0;top:0;padding-left:16%;padding-bottom:16%}
-.q3{right:0;bottom:0;padding-left:16%;padding-top:16%} .q4{left:0;bottom:0;padding-right:16%;padding-top:16%}
-.q .pawns{position:static;margin-top:3px}
-.q.done{opacity:.95}
-.core{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#24407e,#0b1f4a);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);font-family:var(--display);font-weight:800;font-size:clamp(6px,1.9vw,11px);text-align:center;line-height:1}
-.core span{font-size:2em}
-.credit{font-size:clamp(6px,1.6vw,9px);color:#29442f;margin-top:5px;text-align:center}
+.center{grid-row:2/12;grid-column:2/12;position:relative;border-radius:6px;overflow:hidden}
+.ring{position:absolute;left:25%;top:20.5%;width:53.5%;height:56%;border-radius:50%}
+.q{position:absolute;width:50%;height:50%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4%}
+.q1{left:0;top:0} .q2{right:0;top:0}
+.q3{right:0;bottom:0} .q4{left:0;bottom:0}
+.q .pawns{position:static}
+.core{position:absolute;inset:31%;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.core .pawns{position:static}
 
 /* panel */
 .panel{margin-top:10px;background:var(--paper);border-radius:14px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
@@ -314,18 +299,16 @@ function buildBoard(){
   SPACES.forEach((s,i)=>{
     const [r,c]=rc(i);
     let cls='cell', style=`grid-row:${r+1};grid-column:${c+1};`, inner='';
-    if(s.type==='corner'){ cls+=' corner '+s.cls; inner=`<span>${s.label}</span>`; }
+    if(s.type==='corner'){ cls+=' corner '+s.cls; }
     else{
       if(s.type==='tok'){ cls+=' cat'; style+=`--c:var(${catOf(s.cat).c});`; }
       if(s.type==='act') cls+=' act';
-      inner=`<span class="num">${s.n}</span><span class="ic" aria-hidden="true">${s.ic}</span>`;
     }
-    h+=`<button class="${cls}" style="${style}" data-i="${i}" aria-label="${esc(s.n?s.n+' '+s.name:s.name)}">${inner}<span class="pawns" id="pw${i}"></span></button>`;
+    h+=`<button class="${cls}" style="${style}" data-i="${i}" aria-label="${esc(s.n?s.n+' '+s.name:s.name)}"><span class="pawns" id="pw${i}"></span></button>`;
   });
-  h+=`<div class="center"><div class="ttl">Project Success Path</div><div class="sub">People · Process · Practice · A Brighter Tomorrow</div>
-   <div class="ring">${STAGES.map((s,i)=>`<div class="q q${i+1}"><b>${i+1}</b>${esc(s.k)}<span class="pawns" id="st${i}"></span></div>`).join('')}
-   <div class="core"><span>🏆</span>Project<br>Success<span class="pawns" id="st4" style="position:static"></span></div></div>
-   <div class="credit">Game board produced by CalvinLeeRealtor@Outlook.com · (917) 202-6253 ©</div></div>`;
+  h+=`<div class="center">
+   <div class="ring">${STAGES.map((s,i)=>`<div class="q q${i+1}" aria-hidden="true"><span class="pawns" id="st${i}"></span></div>`).join('')}
+   <div class="core" aria-hidden="true"><span class="pawns" id="st4" style="position:static"></span></div></div></div>`;
   $('board').innerHTML=h;
   $('board').onclick = e=>{ const b=e.target.closest('.cell'); if(!b) return; spaceInfo(+b.dataset.i); };
 }
